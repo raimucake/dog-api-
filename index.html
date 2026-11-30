@@ -1,0 +1,51 @@
+
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Dog API Example</title>
+  <meta charset="UTF-8">
+  <style>
+    img {
+    border-radius: 15px;
+    margin: 20px;
+  }
+  body {
+    background-color: #FFF4E5;
+    text-align: center;
+    font-family: sans-serif;
+  }
+  </style>
+</head>
+<body>
+
+  <h1>ランダム　🐶　犬のへや </h1>
+
+    <h2>今日のわんこ！</h2>
+
+    <img id="dog-image"
+       alt="ランダムな犬の画像"
+       width="400">
+
+    <p >画像を読み込んでいます...</p>
+
+    <button onclick="getDog()">ほかのわんこを見る</button>
+
+
+  <script>
+    function getDog(){
+     const request = new XMLHttpRequest();
+
+     request.open('GET', 'https://dog.ceo/api/breeds/image/random');
+
+     request.onload = function() {
+      const data = JSON.parse(request.responseText);
+      const dogImage = document.getElementById('dog-image');
+      dogImage.src = data.message;
+     };
+
+    request.send();
+    }
+        getDog();
+  </script>
+</body>
+</html>
